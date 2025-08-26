@@ -1,45 +1,51 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import { StyleSheet, Text, View ,Image, Pressable} from 'react-native'
+import React from 'react'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
-
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
+const App = () => {
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
+    <SafeAreaView style={styles.container}>
+      <Text style={styles.text}>Hello React Native Developer</Text>
+            <Image
+              source={{ uri: 'https://images.unsplash.com/photo-1748382018115-cdcecf7b4b43?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHx0b3BpYy1mZWVkfDh8NnNNVmpUTFNrZVF8fGVufDB8fHx8fA%3D%3D' }}
+              style={{ width: 200, height: 300 }}
+            />
+
+        <Pressable style={styles.button}>
+        <Text style={styles.btnText}>Press Me</Text>
+        </Pressable>
+    </SafeAreaView>
+  )
 }
 
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
 
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
+export default App
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+  container:{
+    width: "100%",
+    height: "100%",
+    backgroundColor: "#ffffff",
+    padding:20,
+    gap:10
   },
-});
+  text:{
+    color:"black",
+    fontSize:20,
+    fontWeight:"bold"
+  },
+  button:{
+    width:120,
+    padding:10,
+    backgroundColor:"#666",
+    justifyContent:"center",
+    alignItems:"center",
+    borderRadius:50,
+    marginTop:16
+  },
+  btnText:{
+    color:"white",
+    fontWeight:"bold"
+  }
+})
 
-export default App;
